@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1e1b4b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="LingoVault - Learn languages with interactive flashcards and quizzes.">
+    <title>LingoVault — Language Learning App</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-icon">🚀</div>
+        <div class="splash-title">LingoVault</div>
+        <div class="splash-subtitle">Master New Languages</div>
+        <div class="splash-loader">
+            <div class="splash-loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app hidden">
+        
+        <!-- App Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="app-logo">🎓</div>
+                <div>
+                    <h1 class="app-title" id="header-title">LingoVault</h1>
+                    <p class="app-tagline" id="header-tagline">Learn & Practice</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <select id="language-select" class="language-dropdown" aria-label="Select language to learn">
+                    <option value="es">Spanish 🇪🇸</option>
+                    <option value="fr">French 🇫🇷</option>
+                    <option value="de">German 🇩🇪</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Learn View (Flashcards) -->
+        <div id="learn-view" class="view-container">
+            <!-- Category Tabs -->
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="vocab">📝 Vocab</button>
+                <button class="category-tab" data-category="phrases">💬 Phrases</button>
+                <button class="category-tab" data-category="grammar">🧠 Grammar</button>
+            </div>
+
+            <main class="main-content">
+                <!-- Flashcard container -->
+                <div class="card-perspective">
+                    <div class="flashcard" id="flashcard">
+                        <!-- Front of Card -->
+                        <div class="card-face card-front">
+                            <span class="card-category-tag" id="card-tag">Noun</span>
+                            <h2 class="card-word" id="card-word-front">Hola</h2>
+                            <p class="tap-hint">Tap to flip</p>
+                        </div>
+                        <!-- Back of Card -->
+                        <div class="card-face card-back">
+                            <h2 class="card-word" id="card-word-back">Hola</h2>
+                            <p class="card-translation" id="card-translation">Hello</p>
+                            <div class="example-box">
+                                <span class="example-label">Example:</span>
+                                <p class="example-sentence" id="card-example">"Hola, ¿cómo estás?"</p>
+                                <p class="example-translation" id="card-example-translation">"Hello, how are you?"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Controls -->
+                <div class="card-controls">
+                    <button class="control-btn" id="prev-card-btn" aria-label="Previous card">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                    
+                    <button class="action-circle-btn" id="speak-btn" aria-label="Listen pronunciation">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    </button>
+
+                    <button class="action-circle-btn" id="mark-learned-btn" aria-label="Mark word as learned">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+
+                    <button class="control-btn" id="next-card-btn" aria-label="Next card">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Quiz View -->
+        <div id="quiz-view" class="view-container hidden">
+            <main class="main-content scrollable">
+                <!-- Quiz Config View -->
+                <div id="quiz-setup">
+                    <div class="setup-header">
+                        <h2>Ready to test your skills?</h2>
+                        <p>Choose a category to start your practice quiz.</p>
+                    </div>
+                    <div class="quiz-setup-options">
+                        <button class="quiz-start-btn" data-category="vocab">📝 Vocabulary Quiz</button>
+                        <button class="quiz-start-btn" data-category="phrases">💬 Phrases Quiz</button>
+                        <button class="quiz-start-btn" data-category="grammar">🧠 Grammar Quiz</button>
+                    </div>
+                </div>
+
+                <!-- Active Quiz View -->
+                <div id="quiz-active" class="hidden">
+                    <div class="quiz-progress-bar">
+                        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+                    </div>
+                    <div class="quiz-header-info">
+                        <span id="quiz-question-number">Question 1 of 5</span>
+                        <span id="quiz-score-badge">Score: 0</span>
+                    </div>
+
+                    <div class="quiz-question-card">
+                        <p class="quiz-prompt">Translate this word/phrase:</p>
+                        <h3 class="quiz-target-word" id="quiz-target">Hola</h3>
+                    </div>
+
+                    <div class="quiz-options-container" id="quiz-options">
+                        <!-- Options generated dynamically -->
+                    </div>
+
+                    <button class="quiz-next-btn hidden" id="quiz-next-question">Next Question ➜</button>
+                </div>
+
+                <!-- Quiz Results View -->
+                <div id="quiz-results" class="hidden">
+                    <div class="results-card">
+                        <span class="results-icon">🎉</span>
+                        <h2>Quiz Completed!</h2>
+                        <p class="results-score-text">You scored <span id="results-score">0</span> out of <span id="results-total">5</span></p>
+                        <div class="streak-award hidden" id="streak-award-box">
+                            🔥 Learning Streak Maintained!
+                        </div>
+                        <button class="quiz-next-btn" id="quiz-finish-btn">Return to Setup</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Progress View -->
+        <div id="progress-view" class="view-container hidden">
+            <main class="main-content scrollable">
+                <!-- Stats Dashboard Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-icon">🔥</span>
+                        <span class="stat-value" id="stat-streak">0 Days</span>
+                        <span class="stat-label">Daily Streak</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">✅</span>
+                        <span class="stat-value" id="stat-learned-count">0</span>
+                        <span class="stat-label">Words Learned</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">📝</span>
+                        <span class="stat-value" id="stat-quizzes">0</span>
+                        <span class="stat-label">Quizzes Taken</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">🎯</span>
+                        <span class="stat-value" id="stat-avg-score">0%</span>
+                        <span class="stat-label">Average Score</span>
+                    </div>
+                </div>
+
+                <!-- Learned Words List Section -->
+                <div class="learned-section">
+                    <div class="section-header">
+                        <h3>My Learned Words</h3>
+                        <button class="text-btn" id="reset-progress-btn">Reset All Progress</button>
+                    </div>
+                    <div class="learned-list" id="learned-list">
+                        <!-- List loaded dynamically -->
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Bottom Nav -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" id="nav-learn" aria-label="Learn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M12 18.5c-3.31 0-6-2.69-6-6h-2c0 4.41 3.59 8 8 8s8-3.59 8-8h-2c0 3.31-2.69 6-6 6z" opacity="0.3"/></svg>
+                <span>Learn</span>
+            </button>
+            <button class="nav-item" id="nav-quiz" aria-label="Quiz">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                <span>Quiz</span>
+            </button>
+            <button class="nav-item" id="nav-progress" aria-label="Progress">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H7v-7h3v7zm4 0h-3V7h3v10zm4 0h-3v-4h3v4z"/></svg>
+                <span>Progress</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">Pronouncing...</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
